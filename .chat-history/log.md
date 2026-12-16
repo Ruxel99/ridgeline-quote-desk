@@ -1,0 +1,5 @@
+---
+- timestamp: "2026-12-15T00:00:00Z"
+- user_prompt: "Create a configuration file for this project that permanently instructs you to: 1) at session start read .chat-history/log.md for previous context; 2) after each response append an entry (timestamp, user_prompt, assistant_response_summary, files_affected) to that file; 3) create the file/folder if missing and never delete previous entries; 4) do it silently without asking for confirmation. Rules: precise files_affected, never skip an exchange, concise but specific summaries, mask secrets with ***. Use the tool's native config format (e.g. CLAUDE.md)."
+- assistant_response_summary: "Created project CLAUDE.md with an always-on 'Chat history logging' section: read .chat-history/log.md at session start, append one entry per response in the exact required format, append-only, silent, secrets masked as ***, files_affected excludes the log itself. Created .chat-history/log.md with this first entry."
+- files_affected: "CLAUDE.md, .chat-history/log.md"
