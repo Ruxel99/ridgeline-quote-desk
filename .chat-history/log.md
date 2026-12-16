@@ -58,3 +58,18 @@
 - user_prompt: "Commit and push"
 - assistant_response_summary: "Committed src/match.py (mixed-fraction fix), outputs/*.json and the log on main and pushed to origin/main. Left README.md out of the commit because it has the user's own uncommitted edits."
 - files_affected: "none"
+---
+- timestamp: "2026-12-16T01:30:00Z"
+- user_prompt: "fill the readme how to run, approach, provider must be in use, the evaluation metrics all"
+- assistant_response_summary: "Filled README 'How to Run' (venv, pip install -r requirements.txt, .env setup with *** placeholders, run_pipeline.py, python -m src.extract, check_submission.py, file table; states the provider in use: DeepSeek deepseek-chat via the OpenAI SDK base URL, provider-agnostic), 'Approach' (load -> customer partial_ratio >= 90 -> LLM extraction with resolved descriptions and missing_context -> deterministic matching RL number / cross_reference / rapidfuzz description, ambiguous < 0.85, no_match < 0.60, discontinued swap -> review at threshold 0.8 -> RFQOutput validation; trade-offs) and 'Evaluation' (definitions for threshold, extraction_accuracy, match_precision, match_recall and additional_metrics: line_count_match, customer_accuracy, review_rate, false_accept_rate, precision_by_method, no_match_correct). Metric values left as pending because no evaluation script or evaluation/results.json exists yet; did not read answer_key/. Created requirements.txt. Verified README with the checker's _check_readme_text (no failures)."
+- files_affected: "README.md, requirements.txt"
+---
+- timestamp: "2026-12-16T02:00:00Z"
+- user_prompt: "Build the evaluation"
+- assistant_response_summary: "Created evaluation/evaluate.py (the only code that reads answer_key/): pairs output lines with key lines by greedy best-first rapidfuzz partial_ratio (ties by position) so dropped/extra lines count once; auto-accepted = part set, needs_review false, confidence >= run_pipeline.CONFIDENCE_THRESHOLD (0.8). Writes evaluation/results.json with threshold, extraction_accuracy (qty and unit), match_precision (auto-accepted, extra lines count as wrong), match_recall, additional_metrics (quantity/unit accuracy, line_count_match, missed/extra lines, customer_accuracy, review_rate, auto_accepted_lines, false_accept_rate, precision_all_predictions, precision_by_method, match_method_accuracy, no_match_correct) and per-line errors. Result on current outputs: all 1.0, review_rate 0.32 (6/19), 13 auto-accepted. Verified with planted errors in a scratch copy (wrong part, wrong qty, dropped line, extra line): first version cascaded misalignment, fixed with best-first pairing, then exactly the 4 errors were reported. Updated README How to Run (step 5 evaluate), file table, and Evaluation section with real numbers, the 6 reviewed lines, and caveats (19 lines, rules tuned on these RFQs, LLM variance). check_submission.py: only FAILs are uncommitted files."
+- files_affected: "evaluation/evaluate.py, evaluation/results.json, README.md"
+---
+- timestamp: "2026-12-16T02:15:00Z"
+- user_prompt: "Haz un commit de los cambios del árbol de trabajo con un mensaje adecuado."
+- assistant_response_summary: "Committed the working-tree changes on main in one commit: evaluation/evaluate.py, evaluation/results.json, requirements.txt, the filled README (How to Run, Approach, Evaluation with real metrics, Production mermaid flow) and this chat log. Message: 'Add evaluation against answer key and fill README'. Ran check_submission.py afterwards."
+- files_affected: "none"

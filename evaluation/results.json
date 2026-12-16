@@ -1,0 +1,32 @@
+{
+  "threshold": 0.8,
+  "extraction_accuracy": 1.0,
+  "match_precision": 1.0,
+  "match_recall": 1.0,
+  "additional_metrics": {
+    "rfqs_evaluated": [
+      "rfq_01_email",
+      "rfq_02_clearwater",
+      "rfq_03_tricounty"
+    ],
+    "answer_key_lines": 19,
+    "quantity_accuracy": 1.0,
+    "unit_accuracy": 1.0,
+    "line_count_match": 1.0,
+    "missed_lines": 0,
+    "extra_lines": 0,
+    "customer_accuracy": 1.0,
+    "review_rate": 0.3158,
+    "auto_accepted_lines": 13,
+    "false_accept_rate": 0.0,
+    "precision_all_predictions": 1.0,
+    "precision_by_method": {
+      "cross_reference": 1.0,
+      "description": 1.0,
+      "ridgeline_part_number": 1.0
+    },
+    "match_method_accuracy": 1.0,
+    "no_match_correct": 1.0
+  },
+  "errors": []
+}
