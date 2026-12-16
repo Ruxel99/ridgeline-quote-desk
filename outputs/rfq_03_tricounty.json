@@ -32,12 +32,14 @@
       "as_written": "\tsame as above but 1/2\"\t10\tEA\tsame spec as line 2",
       "quantity": 10.0,
       "unit": "EA",
-      "ridgeline_part_number": "RL198994",
+      "ridgeline_part_number": "RL172063",
       "match_method": "description",
-      "confidence": 0.94,
-      "needs_review": false,
-      "flags": [],
-      "note": "Resolved from line 2: same spec as the 1\" brass ball valve FP, but in 1/2\" size."
+      "confidence": 0.51,
+      "needs_review": true,
+      "flags": [
+        "ambiguous"
+      ],
+      "note": "Resolved from line 2: 1/2\" brass ball valve FP with the same spec as the 1\" brass ball valve FP.; Low-confidence description match (text score 0.70, lead 0.01); alternatives: RL179507, RL193447, RL185180"
     },
     {
       "line": 4,

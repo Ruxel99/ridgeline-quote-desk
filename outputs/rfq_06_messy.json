@@ -37,13 +37,13 @@
       "unit": null,
       "ridgeline_part_number": null,
       "match_method": null,
-      "confidence": null,
+      "confidence": 0.44,
       "needs_review": true,
       "flags": [
         "not_in_cross_reference",
         "no_match"
       ],
-      "note": "No description to match"
+      "note": "Best description match RL182240 scored only 0.44"
     },
     {
       "line": 4,

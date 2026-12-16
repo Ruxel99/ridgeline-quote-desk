@@ -38,3 +38,23 @@
 - user_prompt: "Not now"
 - assistant_response_summary: "Acknowledged: the rfq_06 bolts unit issue (300 quoted as BX from the catalog without review) is left open for later. No changes made."
 - files_affected: "none"
+---
+- timestamp: "2026-12-16T01:30:00Z"
+- user_prompt: "push them"
+- assistant_response_summary: "Committed src/ (__init__, loaders, schema, match, extract), run_pipeline.py, outputs/*.json and the log as 28b6c52 'Add RFQ pipeline: loaders, LLM extraction, matching, outputs' on main and pushed to origin/main. Pre-commit check of the user's latest rerun: rfq_01 5/5, rfq_02 6/6, rfq_03 7/8 - 'same as above but 1/2\"' matched RL198994 (1-1/2 in valve) at 0.94 with no review, because match.normalize splits '1-1/2' into '1 1/2' so the '1/2' size token overlaps; LLM wording varies between runs. Reported, not fixed."
+- files_affected: "none"
+---
+- timestamp: "2026-12-16T01:00:00Z"
+- user_prompt: "draft a mermaid flow for the readme production section: email intake, format readers, format, llm extraction, matching or crossref, the confidence, the erp stock, quote sent by human"
+- assistant_response_summary: "Replaced the TODO under README '## Production' with a mermaid flowchart: email intake -> format reader per file type (text, PDF, Excel, OCR/vision for photos) -> LLM extraction -> customer lookup -> part matching (ridgeline_part_number / cross_reference / rapidfuzz description) -> confidence check (low/ambiguous/no match goes to a human review queue) -> ERP stock + customer price -> draft quote -> human approval -> quote sent, with a dotted feedback loop from corrections back into matching."
+- files_affected: "README.md"
+---
+- timestamp: "2026-12-16T01:45:00Z"
+- user_prompt: "Fix it"
+- assistant_response_summary: "Fixed the 1/2\" vs 1-1/2\" mix-up in src/match.py normalize(): mixed fractions are now kept as one size token before hyphens are split (1-1/2 and 1 1/2 -> 1_1/2), so a 1/2\" query no longer overlaps 1-1/2\" products; 5/16-18 threads and 208-230/460V are unaffected. Tested Matcher.match on 5 wordings of the resolved description: all RL172063; 1-1/2\" requests still RL198994; rfq_01/06 bolts unchanged. Reran run_pipeline.py: rfq_01 5/5, rfq_02 6/6, rfq_03 8/8; rfq_06 line 3 note/confidence changed only from LLM wording. Not committed; README.md has the user's own uncommitted edits, left untouched."
+- files_affected: "src/match.py, outputs/rfq_01_email.json, outputs/rfq_02_clearwater.json, outputs/rfq_03_tricounty.json, outputs/rfq_04_handwritten.json, outputs/rfq_05_forwarded_chain.json, outputs/rfq_06_messy.json"
+---
+- timestamp: "2026-12-16T01:50:00Z"
+- user_prompt: "Commit and push"
+- assistant_response_summary: "Committed src/match.py (mixed-fraction fix), outputs/*.json and the log on main and pushed to origin/main. Left README.md out of the commit because it has the user's own uncommitted edits."
+- files_affected: "none"

@@ -82,7 +82,9 @@ def normalize(text: str) -> str:
     t = re.sub(r"\bgr(?:ade)?\.?\s*(\d)", r"grade \1", t)        # gr5, gr 8, grade8
     t = re.sub(r"(\d)(zz|2rs)\b", r"\1 \2", t)                   # 6206zz -> 6206 zz
     t = re.sub(r"[,;()\[\]#]", " ", t)
-    t = re.sub(r"(?<=[a-z0-9])-(?=[a-z0-9])", " ", t)            # 6204-2rs, 1-1/2
+    # mixed fractions are one size: 1-1/2 and 1 1/2 -> 1_1/2, so "1/2" never matches "1-1/2"
+    t = re.sub(r"(?<![\d/.])(\d{1,2})[\s-]+(\d{1,2}/\d{1,2})(?![\d/])", r"\1_\2", t)
+    t = re.sub(r"(?<=[a-z0-9])-(?=[a-z0-9])", " ", t)            # 6204-2rs, 5/16-18
     t = re.sub(r"\.(?!\d)", " ", t)                              # hyd. -> hyd
     t = re.sub(r"\bgal\b", "gallon", t)
     # glue units to their number so "3 hp" is not confused with "3 phase"
