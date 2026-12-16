@@ -1,0 +1,22 @@
+{
+  "rfq_id": "rfq_04_handwritten",
+  "customer_id": null,
+  "customer_name": null,
+  "lines": [
+    {
+      "line": 1,
+      "as_written": "[image: rfq_04_handwritten.png]",
+      "quantity": null,
+      "unit": null,
+      "ridgeline_part_number": null,
+      "match_method": null,
+      "confidence": null,
+      "needs_review": true,
+      "flags": [
+        "stub"
+      ],
+      "note": "Image RFQ; no OCR in the pipeline yet. A person must read the photo and enter the lines."
+    }
+  ],
+  "non_item_rows": []
+}

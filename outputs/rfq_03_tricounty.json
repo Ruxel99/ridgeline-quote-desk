@@ -1,0 +1,109 @@
+{
+  "rfq_id": "rfq_03_tricounty",
+  "customer_id": "C1010",
+  "customer_name": "Tri-County Water District",
+  "lines": [
+    {
+      "line": 1,
+      "as_written": "NF-220418\t3/4 brass ball valve FP\t15\tEA",
+      "quantity": 15.0,
+      "unit": "EA",
+      "ridgeline_part_number": "RL134741",
+      "match_method": "cross_reference",
+      "confidence": 0.97,
+      "needs_review": false,
+      "flags": [],
+      "note": null
+    },
+    {
+      "line": 2,
+      "as_written": "NF-220420\t1\" brass ball valve FP\t10\tEA",
+      "quantity": 10.0,
+      "unit": "EA",
+      "ridgeline_part_number": "RL179507",
+      "match_method": "cross_reference",
+      "confidence": 0.97,
+      "needs_review": false,
+      "flags": [],
+      "note": null
+    },
+    {
+      "line": 3,
+      "as_written": "\tsame as above but 1/2\"\t10\tEA\tsame spec as line 2",
+      "quantity": 10.0,
+      "unit": "EA",
+      "ridgeline_part_number": "RL198994",
+      "match_method": "description",
+      "confidence": 0.94,
+      "needs_review": false,
+      "flags": [],
+      "note": "Resolved from line 2: same spec as the 1\" brass ball valve FP, but in 1/2\" size."
+    },
+    {
+      "line": 4,
+      "as_written": "NF-118203\t2\" flange gasket 150#\t40\tEA",
+      "quantity": 40.0,
+      "unit": "EA",
+      "ridgeline_part_number": "RL118373",
+      "match_method": "cross_reference",
+      "confidence": 0.97,
+      "needs_review": false,
+      "flags": [],
+      "note": null
+    },
+    {
+      "line": 5,
+      "as_written": "NF-118204\t3\" flange gasket 150#\t40\tEA\t1/16 thk",
+      "quantity": 40.0,
+      "unit": "EA",
+      "ridgeline_part_number": "RL124050",
+      "match_method": "cross_reference",
+      "confidence": 0.85,
+      "needs_review": true,
+      "flags": [
+        "check_thickness"
+      ],
+      "note": "Cross-reference note: check thickness"
+    },
+    {
+      "line": 6,
+      "as_written": "NF-310077\tAW46 hyd oil 5 gal\t6\tPAIL",
+      "quantity": 6.0,
+      "unit": "EA",
+      "ridgeline_part_number": "RL107944",
+      "match_method": "cross_reference",
+      "confidence": 0.97,
+      "needs_review": false,
+      "flags": [],
+      "note": null
+    },
+    {
+      "line": 7,
+      "as_written": "NF-505512\t20x20x2 pleated filter MERV 8\t4\tCS\tcs of 12",
+      "quantity": 4.0,
+      "unit": "CS",
+      "ridgeline_part_number": "RL149009",
+      "match_method": "cross_reference",
+      "confidence": 0.97,
+      "needs_review": false,
+      "flags": [],
+      "note": null
+    },
+    {
+      "line": 8,
+      "as_written": "NF-999120\tChlorine residual test kit\t2\tEA\tif available",
+      "quantity": 2.0,
+      "unit": "EA",
+      "ridgeline_part_number": null,
+      "match_method": null,
+      "confidence": 0.44,
+      "needs_review": true,
+      "flags": [
+        "not_in_cross_reference",
+        "no_match"
+      ],
+      "note": "Best description match RL174085 scored only 0.44"
+    }
+  ],
+  "non_item_rows": []
+}
